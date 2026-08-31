@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAJRA-CRS | Sovereign Cyber-Reasoning & Cyber-Immunity Fabric</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="hud-container">
+        <!-- HEADER / C2 STATUS BAR -->
+        <header class="tactical-header">
+            <div class="header-left">
+                <div class="insignia-box">
+                    <span class="insignia-symbol">⚡</span>
+                </div>
+                <div>
+                    <h1 class="logo-title">VAJRA-CRS <span class="badge-sovereign">AI KAVACH DEFENCE FABRIC</span></h1>
+                    <p class="logo-subtitle">Sovereign Autonomous Cyber-Reasoning, Fuzzing & Provable Verification System</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="status-indicator">
+                    <span class="pulse-dot"></span>
+                    <span class="status-text">DEFCON-1 : REASONING ACTIVE</span>
+                </div>
+                <div class="time-clock" id="live-clock">--:--:-- UTC</div>
+            </div>
+        </header>
+
+        <!-- MAIN GRID LAYOUT -->
+        <main class="dashboard-grid">
+            <!-- LEFT PANEL: TARGET MATRIX & CONTROLS -->
+            <section class="panel panel-left">
+                <div class="panel-header">
+                    <span class="icon">🎯</span> TACTICAL OPERATIONAL TARGETS
+                </div>
+                <div class="target-list" id="targets-container">
+                    <!-- Dynamic Targets Loaded Here -->
+                </div>
+
+                <div class="panel-header mt-4">
+                    <span class="icon">⚙️</span> CRS MISSION CONTROLLER
+                </div>
+                <div class="controls-box">
+                    <label class="control-label">REASONING ARCHITECTURE:</label>
+                    <select id="reasoning-mode" class="tactical-select">
+                        <option value="airgap">Sovereign Air-Gap (100% Offline MIL-STD)</option>
+                        <option value="hybrid">Sovereign Hybrid AI (Gemini + Symbolic)</option>
+                    </select>
+
+                    <label class="control-label mt-2">FUZZING CYCLES:</label>
+                    <input type="range" id="fuzz-iters" min="50" max="300" value="100" class="tactical-slider">
+                    <div class="slider-val" id="fuzz-iters-val">100 Iterations</div>
+
+                    <div class="action-buttons mt-4">
+                        <button id="btn-scan" class="btn btn-secondary">1. STATIC SAST</button>
+                        <button id="btn-fuzz" class="btn btn-secondary">2. RUN FUZZER</button>
+                        <button id="btn-auto" class="btn btn-primary">⚡ LAUNCH AUTONOMOUS CRS</button>
+                    </div>
+                </div>
+
+                <!-- REAL-TIME TELEMETRY STATS -->
+                <div class="telemetry-grid mt-4">
+                    <div class="telemetry-card">
+                        <div class="tel-label">CRASHES ISOLATED</div>
+                        <div class="tel-value color-danger" id="stat-crashes">0</div>
+                    </div>
+                    <div class="telemetry-card">
+                        <div class="tel-label">VULNS MITIGATED</div>
+                        <div class="tel-value color-success" id="stat-vulns">0</div>
+                    </div>
+                    <div class="telemetry-card">
+                        <div class="tel-label">REGRESSION RATE</div>
+                        <div class="tel-value color-cyan" id="stat-regression">100%</div>
+                    </div>
+                    <div class="telemetry-card">
+                        <div class="tel-label">PROOF STATUS</div>
+                        <div class="tel-value color-gold" id="stat-proof">READY</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CENTER & RIGHT: REASONING FEED & VERIFICATION DASHBOARD -->
+            <section class="panel panel-center">
+                <!-- TABS -->
+                <div class="tab-bar">
+                    <button class="tab-btn active" data-tab="tab-reasoning">🧠 NEURO-SYMBOLIC REASONING</button>
+                    <button class="tab-btn" data-tab="tab-findings">🔍 VULNERABILITY DOSSIER</button>
+                    <button class="tab-btn" data-tab="tab-diff">📝 HARDENED PATCH DIFF</button>
+                    <button class="tab-btn" data-tab="tab-cert">🛡️ MIL-SPEC CERTIFICATE</button>
+                </div>
+
+                <!-- TAB 1: REASONING & EXECUTION STREAM -->
+                <div class="tab-content active" id="tab-reasoning">
+                    <div class="radar-hud-box">
+                        <div class="hud-radar">
+                            <div class="sweep"></div>
+                            <div class="radar-cross"></div>
+                            <div class="radar-dot dot-1"></div>
+                            <div class="radar-dot dot-2"></div>
+                        </div>
+                        <div class="hud-metrics">
+                            <div class="metric-row"><span class="m-label">ACTIVE TARGET:</span> <span class="m-val" id="metric-target">bms_gateway.c</span></div>
+                            <div class="metric-row"><span class="m-label">CLASSIFICATION:</span> <span class="m-val color-gold">SECRET / C4ISR</span></div>
+                            <div class="metric-row"><span class="m-label">IMMUNITY ENGINE:</span> <span class="m-val color-cyan">VajraProof Dual-Harness v3.4</span></div>
+                        </div>
+                    </div>
+
+                    <div class="terminal-container mt-3">
+                        <div class="terminal-header">
+                            <span>TACTICAL MISSION LOG & TELEMETRY STREAM</span>
+                            <span class="live-tag">LIVE</span>
+                        </div>
+                        <div class="terminal-body" id="mission-log">
+                            <div class="log-line info">[INIT] System ready. Select target and click 'LAUNCH AUTONOMOUS CRS'.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: VULNERABILITIES -->
+                <div class="tab-content" id="tab-findings">
+                    <div class="table-container">
+                        <table class="tactical-table">
+                            <thead>
+                                <tr>
+                                    <th>CWE / ID</th>
+                                    <th>SEVERITY</th>
+                                    <th>VULNERABILITY TITLE</th>
+                                    <th>LINE</th>
+                                    <th>DISCOVERY ENGINE</th>
+                                    <th>CVSS 3.1</th>
+                                </tr>
+                            </thead>
+                            <tbody id="findings-table-body">
+                                <tr><td colspan="6" class="text-center">No active scan findings loaded.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="code-preview-box mt-3" id="finding-detail-box" style="display:none;">
+                        <div class="code-preview-title" id="finding-detail-title">Vulnerability Detail</div>
+                        <pre class="code-block" id="finding-detail-code"></pre>
+                    </div>
+                </div>
+
+                <!-- TAB 3: PATCH DIFF -->
+                <div class="tab-content" id="tab-diff">
+                    <div class="patch-metadata-box" id="patch-meta">
+                        <div class="meta-item"><span class="meta-label">SYNTHESIS ENGINE:</span> <span id="meta-engine">--</span></div>
+                        <div class="meta-item"><span class="meta-label">MISRA-C COMPLIANCE:</span> <span class="color-success">CERTIFIED</span></div>
+                        <div class="meta-item"><span class="meta-label">LIVE MICRO-PATCH SHIELD:</span> <span id="meta-micropatch" class="color-cyan">--</span></div>
+                    </div>
+                    <div class="diff-container mt-3">
+                        <pre class="diff-block" id="diff-content">// Awaiting autonomous repair synthesis...</pre>
+                    </div>
+                </div>
+
+                <!-- TAB 4: CRYPTOGRAPHIC CERTIFICATE -->
+                <div class="tab-content" id="tab-cert">
+                    <div class="cert-card" id="cert-card-view">
+                        <div class="cert-header">
+                            <div class="cert-seal">🛡️</div>
+                            <div>
+                                <h2 class="cert-title">INDIAN ARMED FORCES CYBER DEFENCE ATTESTATION</h2>
+                                <p class="cert-sub">Tamper-Proof Automated Program Repair & Provable Verification Certificate</p>
+                            </div>
+                        </div>
+                        <div class="cert-body">
+                            <div class="cert-row"><span class="c-lbl">CERTIFICATE ID:</span> <span class="c-val color-gold" id="cert-id">--</span></div>
+                            <div class="cert-row"><span class="c-lbl">TARGET SYSTEM:</span> <span class="c-val" id="cert-target">--</span></div>
+                            <div class="cert-row"><span class="c-lbl">TIMESTAMP:</span> <span class="c-val" id="cert-time">--</span></div>
+                            <div class="cert-row"><span class="c-lbl">SOURCE SHA-256:</span> <span class="c-val code-font" id="cert-src-hash">--</span></div>
+                            <div class="cert-row"><span class="c-lbl">PATCH SHA-256:</span> <span class="c-val code-font" id="cert-patch-hash">--</span></div>
+                            <div class="cert-row"><span class="c-lbl">DUAL-HARNESS PROOF:</span> <span class="c-val color-success" id="cert-proof-status">100% REGRESSION PASS / EXPLOIT ELIMINATED</span></div>
+                            <div class="cert-row"><span class="c-lbl">SOVEREIGN SIGNATURE:</span> <span class="c-val code-font color-cyan" id="cert-sig">--</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# VAJRA-CRS Dependencies
+# Standard Library runs 100% out of the box with zero required external dependencies!
+# Optional packages for extended capabilities:
+# google-genai>=1.0.0
+# fastapi>=0.100.0
+# uvicorn>=0.22.0
